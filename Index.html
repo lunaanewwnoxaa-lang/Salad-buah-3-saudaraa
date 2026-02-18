@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salad Buah Takjil Ramadhan</title>
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #145c3f, #0a2e23);
+  color:white;
+  text-align:center;
+}
+header {
+  padding:20px;
+  background: #0a2e23;
+  color: gold;
+  position: relative;
+}
+header h1 {
+  margin:0;
+  font-size: 28px;
+}
+header p {
+  font-size:16px;
+  margin:5px 0;
+}
+/* Banner PROMO */
+.banner {
+  background: gold;
+  color: #0a2e23;
+  font-weight: bold;
+  padding:10px;
+  border-radius:10px;
+  margin:10px auto;
+  display:inline-block;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink {
+  0%, 100% {opacity:1;}
+  50% {opacity:0.5;}
+}
+
+/* Container */
+.container {
+  padding:20px;
+}
+img {
+  width:250px;
+  border-radius:15px;
+  margin:15px 0;
+}
+
+/* Form */
+input, textarea, select {
+  width:85%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+  border:none;
+}
+button {
+  background:gold;
+  color:#0f3d2e;
+  padding:12px 25px;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  transition: transform 0.2s;
+}
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+  margin-top:30px;
+  padding:10px;
+  background:#0a2e23;
+  font-size:14px;
+}
+
+/* Mobile adjustments */
+@media (max-width:400px){
+  img {width:90%;}
+  input, textarea, select {width:90%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌙 Takjil Ramadhan</h1>
+<p>Salad Buah Segar – Diskon Rp13.000!</p>
+<div class="banner">🔥 PROMO RAMADHAN 13K 🔥</div>
+</header>
+
+<div class="container">
+<!-- Gambar Salad Buah -->
+<img src="https://i.ibb.co/ys6K2dR/salad-buah.jpg" alt="Salad Buah Takjil">
+
+<p>📍 Sekitar Rancaekek, Bandung</p>
+
+<h3>Form Pemesanan</h3>
+<input type="text" id="nama" placeholder="Nama Pemesan" required>
+<input type="number" id="jumlah" placeholder="Jumlah Cup" required>
+<textarea id="alamat" placeholder="Alamat Pengantaran" required></textarea>
+<select id="wa">
+<option value="6282114822875">WA Alamina</option>
+<option value="6285712886469">WA Lana</option>
+</select>
+<br><br>
+<a id="linkWA" href="#" target="_blank">
+<button onclick="buatLink()">Pesan Sekarang</button>
+</a>
+</div>
+
+<footer>
+<p>✨ Segar & Cocok untuk Berbuka | Hubungi WA untuk order ✨</p>
+</footer>
+
+<script>
+function buatLink(){
+  var nama=document.getElementById("nama").value;
+  var jumlah=document.getElementById("jumlah").value;
+  var alamat=document.getElementById("alamat").value;
+  if(!nama || !jumlah || !alamat){
+    alert("Isi semua form dulu ya!");
+    return;
+  }
+  var nomor=document.getElementById("wa").value;
+  var pesan="Assalamualaikum, saya ingin pesan Salad Buah Ramadhan.\nNama: "+nama+"\nJumlah: "+jumlah+" cup\nAlamat: "+alamat;
+  document.getElementById("linkWA").href="https://wa.me/"+nomor+"?text="+encodeURIComponent(pesan);
+}
+</script>
+
+</body>
+  </html>
